@@ -23,7 +23,8 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:core-boundary": "node scripts/check-core-boundary.mjs"
   },
   "dependencies": {
     "@ottimo/contracts": "file:../contracts"
