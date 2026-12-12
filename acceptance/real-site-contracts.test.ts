@@ -3,7 +3,7 @@ import { SiteAuditEngine } from '../site'
 import { buildOptimizationActions } from '../actions'
 import { compareAudits } from '../audit-comparison'
 import { verifyActions } from '../verification'
-import type { Audit, WebsiteHealthModel } from '../../types/domain'
+import type { Audit, WebsiteHealthModel } from '@ottimo/contracts'
 import type { AuditReport, PageSnapshot } from '../types'
 
 // The re-audit records which pages it measured, via the health model —

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { SiteAuditEngine } from './site'
-import { describeAuditError } from '../services/audit-jobs'
+import { describeAuditError } from './errors'
 import type { AuditErrorCode, AuditProgress, AuditReport, PageSnapshot } from './types'
 
 // The site engine's job here is orchestration, not URL validation: the

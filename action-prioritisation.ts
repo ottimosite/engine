@@ -3,7 +3,7 @@ import type {
   ActionLifecycleStatus,
   AuditIssue,
   Severity,
-} from '../types/domain'
+} from '@ottimo/contracts'
 
 export type RegressionRisk = 'none' | 'low' | 'medium' | 'high'
 

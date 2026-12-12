@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { verifyActions } from './verification'
-import type { Audit, AuditIssue, OptimizationAction, WebsiteHealthModel } from '../types/domain'
+import type { Audit, AuditIssue, OptimizationAction, WebsiteHealthModel } from '@ottimo/contracts'
 
 const healthModel = (urls: string[]): WebsiteHealthModel => ({
   version: '1',

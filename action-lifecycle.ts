@@ -1,4 +1,4 @@
-import type { Audit, OptimizationAction, ActionLifecycleStatus } from '../types/domain'
+import type { Audit, OptimizationAction, ActionLifecycleStatus } from '@ottimo/contracts'
 import { compareAudits } from './audit-comparison'
 import { verifyActions } from './verification'
 

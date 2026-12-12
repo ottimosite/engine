@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { compareAudits } from './audit-comparison'
-import type { Audit } from '../types/domain'
+import type { Audit } from '@ottimo/contracts'
 
 const audit = (id: string, issues: Audit['issues'], score = 70): Audit => ({
   id,

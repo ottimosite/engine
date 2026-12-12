@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildInitialActionLifecycle, carryForwardActionLifecycle } from './action-lifecycle'
-import type { Audit, OptimizationAction } from '../types/domain'
+import type { Audit, OptimizationAction } from '@ottimo/contracts'
 
 const action = (status: 'open' | 'in_progress' | 'resolved' = 'open'): OptimizationAction => ({
   id: 'action-1',

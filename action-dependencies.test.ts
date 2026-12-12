@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { canTransitionAction, normaliseActionDependencies, validateActionDependencies } from './action-dependencies'
-import type { OptimizationAction } from '../types/domain'
+import type { OptimizationAction } from '@ottimo/contracts'
 
 const makeAction = (id: string, lifecycleStatus: OptimizationAction['lifecycleStatus'] = 'planned', dependencies: OptimizationAction['dependencies'] = []): OptimizationAction => ({
   id,

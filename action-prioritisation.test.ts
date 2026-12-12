@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { prioritiseAction } from './action-prioritisation'
-import type { AuditIssue } from '../types/domain'
+import type { AuditIssue } from '@ottimo/contracts'
 
 const issue = (overrides: Partial<AuditIssue> = {}): AuditIssue => ({
   id: 'issue-1', category: 'performance', severity: 'high', title: 'Slow page',

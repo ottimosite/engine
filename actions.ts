@@ -1,9 +1,9 @@
-import type { AuditIssue, OptimizationAction, ActionDependency, VerificationCriterion } from '../types/domain'
+import type { AuditIssue, OptimizationAction, ActionDependency, VerificationCriterion } from '@ottimo/contracts'
 import { prioritiseAction, type RegressionRisk } from './action-prioritisation'
 
 export type ActionImpact = 'critical' | 'high' | 'medium' | 'low'
 
-export type { ActionPriorityBreakdown, ActionDependency, VerificationCriterion, OptimizationAction } from '../types/domain'
+export type { ActionPriorityBreakdown, ActionDependency, VerificationCriterion, OptimizationAction } from '@ottimo/contracts'
 
 const impactFor = (issue: AuditIssue): ActionImpact => {
   const occurrences = issue.occurrenceCount ?? issue.affectedPages?.length ?? 1

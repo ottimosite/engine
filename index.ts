@@ -1,4 +1,5 @@
 export * from './types'
+export * from './errors'
 export * from './security'
 export * from './collector'
 export * from './engine'

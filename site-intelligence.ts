@@ -1,4 +1,4 @@
-import type { PerformanceMetrics } from '../types/domain'
+import type { PerformanceMetrics } from '@ottimo/contracts'
 import type { SearchVisibilityProfile, SocialPresenceProfile, TechnologySignal } from './types'
 
 export interface PerformanceSiteSummary {

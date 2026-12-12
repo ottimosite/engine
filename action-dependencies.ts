@@ -1,4 +1,4 @@
-import type { ActionDependency, ActionLifecycleStatus, OptimizationAction } from '../types/domain'
+import type { ActionDependency, ActionLifecycleStatus, OptimizationAction } from '@ottimo/contracts'
 
 export interface ActionDependencyValidation {
   valid: boolean

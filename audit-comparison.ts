@@ -1,4 +1,4 @@
-import type { Audit, AuditIssue, AuditScore } from '../types/domain'
+import type { Audit, AuditIssue, AuditScore } from '@ottimo/contracts'
 
 export type AuditChangeType = 'resolved' | 'new' | 'improved' | 'regressed' | 'unchanged'
 

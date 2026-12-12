@@ -1,4 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('node:dns/promises', () => ({
+  lookup: vi.fn(async (hostname: string) => {
+    if (hostname === 'unreachable.test') throw new Error('no such host')
+    return [{ address: '93.184.216.34', family: 4 }]
+  }),
+}))
+
 import { discoverAiReadiness, discoverRobots, discoverSitemaps, isAllowedByRobots, type RobotsPolicy } from './discovery'
 
 const responses = new Map<string, { status: number; body: string }>()

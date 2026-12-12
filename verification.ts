@@ -1,5 +1,5 @@
 import { compareAudits, fingerprintFor } from './audit-comparison'
-import type { Audit, OptimizationAction } from '../types/domain'
+import type { Audit, OptimizationAction } from '@ottimo/contracts'
 
 export type VerificationStatus = 'verified' | 'failed' | 'inconclusive'
 

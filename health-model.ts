@@ -1,4 +1,4 @@
-import type { AuditIssue, AuditStats, Category, OptimizationAction } from '../types/domain'
+import type { AuditIssue, AuditStats, Category, OptimizationAction } from '@ottimo/contracts'
 import { buildSiteIntelligence } from './site-intelligence'
 import type { SiteIntelligenceSummary } from './site-intelligence'
 

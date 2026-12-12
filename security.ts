@@ -157,12 +157,28 @@ export function assertSafeUrlShape(rawUrl: string): URL {
   return url
 }
 
+const DNS_TIMEOUT_MS = 3_000
+
+const lookupWithTimeout = async (hostname: string) => {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      lookup(hostname, { all: true, verbatim: true }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('DNS lookup timed out')), DNS_TIMEOUT_MS)
+      }),
+    ])
+  } finally {
+    if (timer !== undefined) clearTimeout(timer)
+  }
+}
+
 export async function assertPublicTarget(rawUrl: string): Promise<URL> {
   const url = assertSafeUrlShape(rawUrl)
 
   let addresses
   try {
-    addresses = await lookup(url.hostname, { all: true, verbatim: true })
+    addresses = await lookupWithTimeout(url.hostname)
   } catch {
     throw new AuditSecurityError('The audit target hostname could not be resolved.', 'dns_failure')
   }
