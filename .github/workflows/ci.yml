@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, typecheck, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # package.json depends on @ottimo/contracts via file:../contracts, which
+      # mirrors the monorepo layout. CI checks out the public contracts repo
+      # and builds its dist before the engine build.
+      - name: Check out contracts dependency
+        run: git clone --depth 1 https://github.com/ottimosite/contracts.git "${{ github.workspace }}/../contracts"
+
+      - name: Install engine dependencies
+        run: npm ci
+
+      - name: Build contracts dependency
+        working-directory: ${{ github.workspace }}/../contracts
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build root and core entries
+        run: npm run build
+
+      - name: Verify both build entries
+        run: |
+          test -s dist/index.js
+          test -s dist/core.js
+          test -s dist/index.d.ts
+          test -s dist/core.d.ts
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Core boundary check (no Playwright / Node DNS in built core)
+        run: npm run check:core-boundary

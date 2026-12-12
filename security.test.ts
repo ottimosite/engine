@@ -71,6 +71,18 @@ describe('audit engine security', () => {
     expect(() => assertSafeUrlShape('http://[2002:0808:0808::1]')).toThrow(AuditSecurityError)
   })
 
+  it('rejects decimal, octal, hex and short-form IP literals before DNS resolution', () => {
+    // WHATWG URL canonicalises these host forms to dotted IPv4 before the
+    // isIP check in assertSafeUrlShape (Paladin, external review
+    // 2026-12-11: not exploitable, pinned so a parser change cannot
+    // silently reopen it). 2130706433 / 0177.0.0.1 / 0x7f000001 /
+    // 0x7f.1 / 127.1 are all 127.0.0.1; 3232235521 is 192.168.0.1;
+    // 2852039166 is 169.254.169.254.
+    for (const host of ['2130706433', '0177.0.0.1', '0x7f000001', '0x7f.1', '127.1', '3232235521', '2852039166']) {
+      expect(() => assertSafeUrlShape(`http://${host}`), host).toThrow(AuditSecurityError)
+    }
+  })
+
   it('keeps public URL validation available', () => {
     expect(assertSafeUrlShape('https://example.com/path').href).toBe('https://example.com/path')
   })
