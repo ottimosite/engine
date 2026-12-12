@@ -77,3 +77,8 @@ hosted free plan); the engine must stay within that envelope.
   collector/fixtures and unit boundaries; do not make core depend on a browser.
 - **Build fails on extensions/modules** — check `tsup` output and the package
   exports; the build emits explicit `.js` extensions and declarations.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull-request rules. This
+package is MIT licensed; see [LICENSE](LICENSE).
